@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ModuleSelector } from "@/components/ModuleSelector";
 import { agentWhatsAppUrl, contactWhatsAppUrl, listingMetadata, listingSpecifications, type Listing } from "@/data/listings";
 
 const navLinks = [
@@ -212,7 +211,6 @@ const Index = ({ listing }: { listing: Listing }) => {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <ModuleSelector activeId={listing.id} className="hidden md:flex" />
             <Button asChild size="sm" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground hover:scale-105 transition-smooth">
               <a href="#contacto">Agendar Visita</a>
             </Button>
@@ -228,9 +226,6 @@ const Index = ({ listing }: { listing: Listing }) => {
               <Menu className="w-6 h-6" />
             </Button>
           </div>
-        </div>
-        <div className="px-6 pb-2 md:hidden">
-          <ModuleSelector activeId={listing.id} className="flex" />
         </div>
         <AnimatePresence>
           {menuOpen && (
@@ -256,7 +251,7 @@ const Index = ({ listing }: { listing: Listing }) => {
       </header>
 
       {/* Hero */}
-      <section id="inicio" className="relative min-h-[min(54rem,calc(100svh-3rem))] flex items-center justify-center overflow-hidden pt-40 pb-16 md:pt-28">
+      <section id="inicio" className="relative min-h-[min(54rem,calc(100svh-3rem))] flex items-center justify-center overflow-hidden pt-28 pb-16">
         <img
           src={listing.hero}
           alt={listing.heroAlt}

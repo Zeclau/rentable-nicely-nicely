@@ -52,7 +52,7 @@ export const listings: Record<ModuleId, Listing> = {
     height: 2.92,
     monthlyUsd: 270,
     monthlyNio: 10000,
-    availability: "Disponible para alquiler",
+    availability: "1 de enero de 2027",
     hero: module1Front,
     heroAlt: "Módulo 1 con cortina abierta e interior diáfano en Praderas de Sandino V Etapa",
     detailsImage: module1Bathroom,

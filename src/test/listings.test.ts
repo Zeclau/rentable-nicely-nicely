@@ -38,9 +38,9 @@ describe("Module 1 rental terms", () => {
     expect(listings[1][field]).toBe(expected);
   });
 
-  it("does not inherit the corner module's December 9 availability", () => {
-    expect(listings[1].availability).not.toBe(listings[3].availability);
-    expect(listings[1].availability).not.toContain("diciembre");
+  it("sets Module 1 availability to January 1, 2027", () => {
+    expect(listings[1].availability).toBe("1 de enero de 2027");
+    expect(listingSpecifications(listings[1])).toContainEqual(["Disponibilidad", "1 de enero de 2027"]);
   });
 
   it("does not inherit a corner position", () => {
