@@ -145,8 +145,8 @@ export function listingSpecifications(listing: Listing): [string, string][] {
 
 export function listingMetadata(listing: Listing) {
   return {
-    title: `${listing.name} en alquiler · Praderas de Sandino, Managua`,
-    description: `Alquila el ${listing.name} en Praderas de Sandino V Etapa, Managua: ${listing.area} m², C$ ${listing.monthlyNio.toLocaleString("en-US")} / U$ ${listing.monthlyUsd} mensuales. Consulta los detalles y agenda tu visita.`,
+    title: "Local comercial en alquiler · Praderas de Sandino, Managua",
+    description: `Alquila un local comercial en Praderas de Sandino V Etapa, Managua: ${listing.area} m², C$ ${listing.monthlyNio.toLocaleString("en-US")} / U$ ${listing.monthlyUsd} mensuales. Consulta los detalles y agenda tu visita.`,
   };
 }
 
