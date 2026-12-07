@@ -14,7 +14,7 @@ import module3Exterior from "@/assets/local-12.jpg";
 import videoPoster from "@/assets/recorrido-poster.jpg";
 import video from "@/assets/recorrido-local.mp4";
 
-export type ModuleId = 1 | 3;
+export type ModuleId = 1 | 2 | 3;
 export type GalleryItem = { src: string; label: string; video?: string };
 export type Listing = {
   id: ModuleId;
@@ -40,8 +40,7 @@ export type Listing = {
   gallery: GalleryItem[];
 };
 
-export const listings: Record<ModuleId, Listing> = {
-  1: {
+const module1: Listing = {
     id: 1,
     name: "Módulo 1",
     path: "/modulo-1",
@@ -72,6 +71,22 @@ export const listings: Record<ModuleId, Listing> = {
       { src: electricalPanel, label: "Panel eléctrico privado" },
       { src: module1Plan, label: "Plano arquitectónico · Módulo 1" },
     ],
+};
+
+export const listings: Record<ModuleId, Listing> = {
+  1: module1,
+  2: {
+    ...module1,
+    id: 2,
+    name: "Módulo 2",
+    path: "/modulo-2",
+    numberLabel: "Número DOS (2)",
+    heroAlt: module1.heroAlt.replace("Módulo 1", "Módulo 2"),
+    detailsImageAlt: module1.detailsImageAlt.replace("Módulo 1", "Módulo 2"),
+    gallery: module1.gallery.map((item) => ({
+      ...item,
+      label: item.label.replace("Módulo 1", "Módulo 2"),
+    })),
   },
   3: {
     id: 3,
@@ -111,6 +126,7 @@ export const listings: Record<ModuleId, Listing> = {
 export function getListingForPath(pathname: string): Listing | undefined {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/" || path === "/modulo-1") return listings[1];
+  if (path === "/modulo-2") return listings[2];
   if (path === "/modulo-3") return listings[3];
   return undefined;
 }

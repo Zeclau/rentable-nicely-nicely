@@ -270,7 +270,7 @@ const Index = ({ listing }: { listing: Listing }) => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 mb-6 text-sm"
           >
             <span className="w-2 h-2 rounded-full bg-[hsl(var(--emerald))] animate-pulse" />
-            {listing.id === 1 ? "Módulo 1 · Disponible para alquiler" : listing.name}
+            {listing.position ? listing.name : `${listing.name} · Disponible para alquiler`}
           </motion.div>
 
           <motion.h1

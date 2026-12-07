@@ -16,7 +16,29 @@ describe("permanent rental listings", () => {
   });
 
   it("does not silently display a listing for an unknown URL", () => {
-    expect(getListingForPath("/modulo-2")).toBeUndefined();
+    expect(getListingForPath("/modulo-4")).toBeUndefined();
+  });
+
+  it.each(["/modulo-2", "/modulo-2/"])("opens Module 2 at %s", (path) => {
+    expect(getListingForPath(path)?.id).toBe(2);
+  });
+});
+
+describe("Module 2 copy", () => {
+  it("has its own module identity", () => {
+    expect(listings[2].name).toBe("Módulo 2");
+    expect(listings[2].numberLabel).toBe("Número DOS (2)");
+    expect(listings[2].path).toBe("/modulo-2");
+  });
+
+  it.each(["area", "width", "depth", "height", "monthlyUsd", "monthlyNio", "availability", "hero", "detailsImage"] as const)("copies Module 1's %s", (field) => {
+    expect(listings[2][field]).toEqual(listings[1][field]);
+  });
+
+  it("copies the same media without sharing mutable gallery records", () => {
+    expect(listings[2].gallery.map((item) => item.src)).toEqual(listings[1].gallery.map((item) => item.src));
+    expect(listings[2].gallery).not.toBe(listings[1].gallery);
+    expect(listings[2].gallery[0]).not.toBe(listings[1].gallery[0]);
   });
 });
 
@@ -84,7 +106,7 @@ describe("Module 3 preservation", () => {
   });
 });
 
-describe.each([1, 3] as const)("Module %i inquiries", (id) => {
+describe.each([1, 2, 3] as const)("Module %i inquiries", (id) => {
   it("identifies the selected module and sends the supplied details to the owner", () => {
     const url = new URL(contactWhatsAppUrl(listings[id], {
       name: "Ana Pérez", phone: "+505 8888 1234", business: "Cafetería", message: "Visita el viernes & sábado",
